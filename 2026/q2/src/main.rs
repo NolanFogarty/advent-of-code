@@ -12,10 +12,11 @@ fn main() {
         if cur_char == ch {
             distance += 6;
         } else {
-            let dist: i32 = distance_map.get(&cur_char).expect("failed to get cur_char")
-                - distance_map.get(&ch).expect("failed to get ch");
-            println!("{cur_char} -> {ch} = {}", dist.abs());
-            distance += dist.abs();
+            let cur = distance_map.get(&cur_char).expect("failed to get cur");
+            let next = distance_map.get(&ch).expect("failed to get next");
+            let dist = (next - cur + 6) % 6;
+            println!("{cur_char} -> {ch} = {}", dist);
+            distance += dist;
             cur_char = ch;
         }
     }
